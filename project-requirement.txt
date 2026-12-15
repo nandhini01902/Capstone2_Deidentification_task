@@ -1,0 +1,28 @@
+### Capstone 2: De-identification and Re-identification (Week 2)
+
+*Goal:* remove protected health information (PHI) from text and page images with measured recall. Support controlled re-identification through consistent pseudonyms, and show the output is hard to re-identify.
+
+*What to build*
+
+1. PHI detection with Presidio, custom recognizers and a clinical NER model.
+2. Consistent pseudonyms with an encrypted mapping, so authorized users can reverse them.
+3. Image redaction using OCR word bounding boxes.
+4. A re-identification risk report: k-anonymity and a simulated linkage attack.
+5. A utility check: extraction quality before and after de-identification.
+
+*Validation metrics*
+
+| Metric | What it measures | Target |
+| --- | --- | --- |
+| PHI recall (overall and per category) | Share of PHI detected | ≥ 0.99 |
+| Precision | Share of redactions that were truly PHI | ≥ 0.90 |
+| F2 score | Recall-weighted balance | ≥ 0.97 |
+| Leakage rate | PHI left per 1,000 pages | Trending to 0 |
+| Image residual rate | PHI still visible on redacted images | 0 in audited sample |
+| Pseudonym consistency | Same entity always gets the same pseudonym | 100% |
+| Round-trip accuracy | Authorized re-identification restores the original | 100% |
+| k-anonymity | Re-identification risk on quasi-identifiers | k ≥ 5 |
+| Linkage attack success rate | Records re-identified by a simulated attacker | ≤ 1% |
+| Utility loss | Drop in key-field F1 after de-identification | ≤ 2 points |
+
+*Resources:* Presidio · Philter · ARX · pycanon · Synthea · HHS de-identification guidance

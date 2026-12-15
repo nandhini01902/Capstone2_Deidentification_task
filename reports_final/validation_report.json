@@ -1,0 +1,492 @@
+{
+  "run_at": "2026-12-15T09:27:59+00:00",
+  "documents": 300,
+  "detector_sources": [
+    "presidio+spacy",
+    "custom-recognizers",
+    "clinical-ner:obi/deid_roberta_i2b2"
+  ],
+  "configuration": {
+    "seed": 41,
+    "spaCy_model": "en_core_web_sm",
+    "clinical_device": -1,
+    "corpus": "supplied"
+  },
+  "runtime_seconds": 788.6,
+  "scorecard": [
+    {
+      "metric": "PHI recall (overall entities)",
+      "value": 1.0,
+      "target": ">= 0.99",
+      "pass": true
+    },
+    {
+      "metric": "PHI recall (worst category)",
+      "value": 1.0,
+      "target": ">= 0.99",
+      "pass": true
+    },
+    {
+      "metric": "Precision",
+      "value": 0.9965252139165183,
+      "target": ">= 0.90",
+      "pass": true
+    },
+    {
+      "metric": "F2 score",
+      "value": 0.9993031055359552,
+      "target": ">= 0.97",
+      "pass": true
+    },
+    {
+      "metric": "Leakage rate (PHI per 1,000 pages)",
+      "value": 0.0,
+      "target": "Trending to 0 (run gate: 0)",
+      "pass": true
+    },
+    {
+      "metric": "Image residual rate (audited sample)",
+      "value": 0.0,
+      "target": "0",
+      "pass": true
+    },
+    {
+      "metric": "Pseudonym consistency",
+      "value": 1.0,
+      "target": "100%",
+      "pass": true
+    },
+    {
+      "metric": "Round-trip accuracy",
+      "value": 1.0,
+      "target": "100%",
+      "pass": true
+    },
+    {
+      "metric": "k-anonymity (min class size)",
+      "value": 6,
+      "target": "k >= 5",
+      "pass": true
+    },
+    {
+      "metric": "Linkage attack success rate",
+      "value": 0.0,
+      "target": "<= 1%",
+      "pass": true
+    },
+    {
+      "metric": "Utility loss (key-field F1 points)",
+      "value": 0.060606060606060996,
+      "target": "<= 2 points",
+      "pass": true
+    }
+  ],
+  "detection": {
+    "recall": 1.0,
+    "precision": 0.9965252139165183,
+    "f2": 0.9993031055359552,
+    "entity_recall": 1.0,
+    "tp_tokens": 22943,
+    "fp_tokens": 80,
+    "fn_tokens": 0,
+    "recall_per_category": {
+      "ADDRESS": 1.0,
+      "AGE": 1.0,
+      "DATE": 1.0,
+      "EMAIL": 1.0,
+      "HOSPITAL": 1.0,
+      "ID": 1.0,
+      "IP": 1.0,
+      "LOCATION": 1.0,
+      "MRN": 1.0,
+      "PERSON": 1.0,
+      "PHONE": 1.0,
+      "SSN": 1.0,
+      "URL": 1.0,
+      "ZIP": 1.0
+    },
+    "gold_entities_per_category": {
+      "ADDRESS": 300,
+      "AGE": 15,
+      "DATE": 2700,
+      "EMAIL": 300,
+      "HOSPITAL": 600,
+      "ID": 600,
+      "IP": 70,
+      "LOCATION": 600,
+      "MRN": 300,
+      "PERSON": 2312,
+      "PHONE": 600,
+      "SSN": 300,
+      "URL": 300,
+      "ZIP": 300
+    },
+    "gold_entities": 9297,
+    "leaked_entities": 0,
+    "leaked_by_category": {},
+    "pages": 300,
+    "leakage_per_1000_pages": 0.0,
+    "categories_without_gold": []
+  },
+  "literal_phi_strings_surviving": 0,
+  "pseudonyms": {
+    "entities_checked": 1220,
+    "entities_consistent": 1220,
+    "name_tokens_checked": 696,
+    "name_tokens_consistent": 696,
+    "consistency": 1.0,
+    "gold_mentions_fully_covered": 9297,
+    "gold_mentions_exact_boundary_match": 9221,
+    "gold_mentions_partially_covered": 0,
+    "gold_mentions_uncovered": 0,
+    "round_trip_docs_ok": 300,
+    "access_control": "OK - unauthorised user denied and logged",
+    "wrong_key": "OK - wrong key cannot open vault"
+  },
+  "images": {
+    "audited_pages": 30,
+    "gold_phi_words": 1599,
+    "residual_words": 0,
+    "pages_with_residual": 0,
+    "pages": [
+      {
+        "page": "page-0001.png",
+        "gold_phi_words": 50,
+        "redaction_boxes": 58,
+        "residual_words": []
+      },
+      {
+        "page": "page-0002.png",
+        "gold_phi_words": 52,
+        "redaction_boxes": 57,
+        "residual_words": []
+      },
+      {
+        "page": "page-0003.png",
+        "gold_phi_words": 57,
+        "redaction_boxes": 59,
+        "residual_words": []
+      },
+      {
+        "page": "page-0004.png",
+        "gold_phi_words": 56,
+        "redaction_boxes": 60,
+        "residual_words": []
+      },
+      {
+        "page": "page-0005.png",
+        "gold_phi_words": 51,
+        "redaction_boxes": 57,
+        "residual_words": []
+      },
+      {
+        "page": "page-0006.png",
+        "gold_phi_words": 51,
+        "redaction_boxes": 54,
+        "residual_words": []
+      },
+      {
+        "page": "page-0007.png",
+        "gold_phi_words": 50,
+        "redaction_boxes": 52,
+        "residual_words": []
+      },
+      {
+        "page": "page-0008.png",
+        "gold_phi_words": 60,
+        "redaction_boxes": 62,
+        "residual_words": []
+      },
+      {
+        "page": "page-0009.png",
+        "gold_phi_words": 50,
+        "redaction_boxes": 58,
+        "residual_words": []
+      },
+      {
+        "page": "page-0010.png",
+        "gold_phi_words": 50,
+        "redaction_boxes": 59,
+        "residual_words": []
+      },
+      {
+        "page": "page-0011.png",
+        "gold_phi_words": 50,
+        "redaction_boxes": 57,
+        "residual_words": []
+      },
+      {
+        "page": "page-0012.png",
+        "gold_phi_words": 52,
+        "redaction_boxes": 58,
+        "residual_words": []
+      },
+      {
+        "page": "page-0013.png",
+        "gold_phi_words": 53,
+        "redaction_boxes": 56,
+        "residual_words": []
+      },
+      {
+        "page": "page-0014.png",
+        "gold_phi_words": 54,
+        "redaction_boxes": 64,
+        "residual_words": []
+      },
+      {
+        "page": "page-0015.png",
+        "gold_phi_words": 59,
+        "redaction_boxes": 63,
+        "residual_words": []
+      },
+      {
+        "page": "page-0016.png",
+        "gold_phi_words": 49,
+        "redaction_boxes": 51,
+        "residual_words": []
+      },
+      {
+        "page": "page-0017.png",
+        "gold_phi_words": 55,
+        "redaction_boxes": 60,
+        "residual_words": []
+      },
+      {
+        "page": "page-0018.png",
+        "gold_phi_words": 57,
+        "redaction_boxes": 63,
+        "residual_words": []
+      },
+      {
+        "page": "page-0019.png",
+        "gold_phi_words": 53,
+        "redaction_boxes": 57,
+        "residual_words": []
+      },
+      {
+        "page": "page-0020.png",
+        "gold_phi_words": 56,
+        "redaction_boxes": 60,
+        "residual_words": []
+      },
+      {
+        "page": "page-0021.png",
+        "gold_phi_words": 54,
+        "redaction_boxes": 60,
+        "residual_words": []
+      },
+      {
+        "page": "page-0022.png",
+        "gold_phi_words": 56,
+        "redaction_boxes": 63,
+        "residual_words": []
+      },
+      {
+        "page": "page-0023.png",
+        "gold_phi_words": 52,
+        "redaction_boxes": 53,
+        "residual_words": []
+      },
+      {
+        "page": "page-0024.png",
+        "gold_phi_words": 53,
+        "redaction_boxes": 58,
+        "residual_words": []
+      },
+      {
+        "page": "page-0025.png",
+        "gold_phi_words": 47,
+        "redaction_boxes": 47,
+        "residual_words": []
+      },
+      {
+        "page": "page-0026.png",
+        "gold_phi_words": 55,
+        "redaction_boxes": 56,
+        "residual_words": []
+      },
+      {
+        "page": "page-0027.png",
+        "gold_phi_words": 54,
+        "redaction_boxes": 60,
+        "residual_words": []
+      },
+      {
+        "page": "page-0028.png",
+        "gold_phi_words": 54,
+        "redaction_boxes": 57,
+        "residual_words": []
+      },
+      {
+        "page": "page-0029.png",
+        "gold_phi_words": 53,
+        "redaction_boxes": 56,
+        "residual_words": []
+      },
+      {
+        "page": "page-0030.png",
+        "gold_phi_words": 56,
+        "redaction_boxes": 58,
+        "residual_words": []
+      }
+    ],
+    "image_residual_rate": 0.0
+  },
+  "risk": {
+    "k_target": 5,
+    "quasi_identifiers": [
+      "age",
+      "gender",
+      "zip",
+      "admission date"
+    ],
+    "before_generalisation": {
+      "k_min": 1,
+      "equivalence_classes": 300,
+      "mean_class_size": 1.0,
+      "records_unique": 300,
+      "prosecutor_risk_max": 1.0,
+      "prosecutor_risk_avg": 1.0,
+      "released_records": 300,
+      "attacker_claims": 211,
+      "correct_reidentifications": 210,
+      "linkage_success_rate": 0.7,
+      "uniform_guess_expected_success_rate": 0.7,
+      "attack_precision": 0.995260663507109,
+      "registry_size": 1110
+    },
+    "after_generalisation": {
+      "k_min": 6,
+      "equivalence_classes": 17,
+      "mean_class_size": 17.47,
+      "records_unique": 0,
+      "prosecutor_risk_max": 0.1667,
+      "prosecutor_risk_avg": 0.0572,
+      "levels": {
+        "age": 2,
+        "zip": 3,
+        "date": 3,
+        "gender": 0
+      },
+      "suppressed_records": 3,
+      "suppression_rate": 0.01,
+      "suppression_limit_met": true,
+      "released_records": 297,
+      "attacker_claims": 0,
+      "correct_reidentifications": 0,
+      "linkage_success_rate": 0.0,
+      "uniform_guess_expected_success_rate": 0.00835716026828906,
+      "attack_precision": null,
+      "registry_size": 1110
+    },
+    "registry_coverage": 0.7,
+    "registry_decoys": 900,
+    "attacker_admission_window": [
+      "2022-01-07",
+      "2024-12-31"
+    ],
+    "direct_identifier_linkage_on_notes": {
+      "patients": 300,
+      "patients_with_name_ssn_or_mrn_in_output": 0
+    }
+  },
+  "utility": {
+    "before": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 3302,
+      "fp": 0,
+      "fn": 0
+    },
+    "after": {
+      "precision": 1.0,
+      "recall": 0.9987886129618413,
+      "f1": 0.9993939393939394,
+      "tp": 3298,
+      "fp": 0,
+      "fn": 4
+    },
+    "by_field": {
+      "DIAGNOSIS": {
+        "gold_count": 600,
+        "before": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 600,
+          "fp": 0,
+          "fn": 0
+        },
+        "after": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 600,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "MEDICATION": {
+        "gold_count": 901,
+        "before": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 901,
+          "fp": 0,
+          "fn": 0
+        },
+        "after": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 901,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "DOSE": {
+        "gold_count": 901,
+        "before": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 901,
+          "fp": 0,
+          "fn": 0
+        },
+        "after": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 901,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "LAB": {
+        "gold_count": 900,
+        "before": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 900,
+          "fp": 0,
+          "fn": 0
+        },
+        "after": {
+          "precision": 1.0,
+          "recall": 0.9955555555555555,
+          "f1": 0.9977728285077951,
+          "tp": 896,
+          "fp": 0,
+          "fn": 4
+        }
+      }
+    },
+    "utility_loss_points": 0.060606060606060996
+  },
+  "clinical_ner_enabled": true,
+  "all_targets_verified": true
+}
